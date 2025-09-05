@@ -39,9 +39,24 @@ st.subheader("🚀 Deployments per Sprint")
 fig_deploy = px.line(df, x="Sprint", y="Deployments", markers=True, title="Deployment Frequency")
 st.plotly_chart(fig_deploy, use_container_width=True)
 
-# -------------------- Optional: Filter by Sprint --------------------
+# -------------------- Pie Chart --------------------
+st.subheader("🥧 Bugs Resolved vs Unresolved")
+total_resolved = df["BugsResolved"].sum()
+total_reported = df["BugsReported"].sum()
+total_unresolved = total_reported - total_resolved
+
+fig_pie = px.pie(
+    names=["Resolved Bugs", "Unresolved Bugs"],
+    values=[total_resolved, total_unresolved],
+    title="Overall Bug Resolution Status"
+)
+st.plotly_chart(fig_pie, use_container_width=True)
+
+# -------------------- Filter by Sprint --------------------
 st.subheader("🔎 Filter by Sprint Range")
-min_sprint, max_sprint = st.slider("Select sprint range", 1, int(df["Sprint"].max()), (1, int(df["Sprint"].max())))
+min_sprint, max_sprint = st.slider(
+    "Select sprint range", 1, int(df["Sprint"].max()), (1, int(df["Sprint"].max()))
+)
 filtered_df = df[(df["Sprint"] >= min_sprint) & (df["Sprint"] <= max_sprint)]
 st.write(filtered_df)
 
